@@ -91,3 +91,9 @@ def test_ip_allowlist(server):
     # TestClient reports its host as "testclient".
     assert server({"api_key": GOOD_KEY, "allowed_ips": ["10.0.0.5"]}).get("/health").status_code == 403
     assert server({"api_key": GOOD_KEY, "allowed_ips": ["testclient"]}).get("/health").status_code == 200
+
+
+def test_root_requires_key(server):
+    client = server({"api_key": GOOD_KEY})
+    assert client.get("/").status_code == 401
+    assert client.get("/", headers={"X-API-Key": GOOD_KEY}).status_code == 200

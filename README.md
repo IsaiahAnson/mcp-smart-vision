@@ -2,7 +2,7 @@
 
 **An HTTP/REST control server that gives an AI agent eyes and hands on a Windows desktop.**
 
-This server exposes your machine's filesystem, data tools, system commands, and — most importantly — **full GUI automation** over a simple authenticated REST API. It started as a way to let an autonomous agent (e.g. an [OpenClaw](https://github.com/) / LLM-driven assistant) actually *operate* a Windows PC: take screenshots, move the mouse, type, manage windows, and click UI elements by name.
+This server exposes your machine's filesystem, data tools, system commands, and — most importantly — **full GUI automation** over a simple authenticated REST API. It started as a way to let an autonomous agent (e.g. an [OpenClaw](https://github.com/openclaw/openclaw) / LLM-driven assistant) actually *operate* a Windows PC: take screenshots, move the mouse, type, manage windows, and click UI elements by name.
 
 It supports two styles of automation:
 

@@ -133,8 +133,9 @@ def verify_api_key(x_api_key: Optional[str] = Header(None)):
 
 
 @app.get("/")
-async def root():
-    """Root endpoint"""
+async def root(x_api_key: Optional[str] = Header(None)):
+    """Root endpoint: server name and features, for authenticated clients only."""
+    verify_api_key(x_api_key)
     return {
         "name": "MCP Smart Vision Server",
         "version": "3.0.0",
