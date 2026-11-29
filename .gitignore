@@ -19,3 +19,8 @@ env/
 Thumbs.db
 .vscode/
 .idea/
+
+# Local secrets: never commit
+.env
+.env.*
+!.env.example

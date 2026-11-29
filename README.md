@@ -9,7 +9,7 @@ It supports two styles of automation:
 - **Pixel-based** (`pyautogui`) — move/click at coordinates, type text, press hotkeys, capture the screen.
 - **Element-based "Smart Vision"** (`pywinauto` + Windows UI Automation) — *inspect* an app's real UI tree and click a button or fill a field **by its name**, no coordinates required. This is faster and survives windows being moved or resized. See [`architecture.md`](architecture.md). **Not working yet:** these four tools are listed by the API but are not connected to it, so calling one returns a 500 error.
 
-> ⚠️ **This is a remote-control tool.** When run with `--tunnel` it exposes control of your desktop to anyone who has the public URL **and** the API key. Read the [Security](#security) section before exposing it to the internet.
+> ⚠️ **This is a remote-control tool.** When run with `--tunnel` it exposes control of your desktop to anyone who has the public URL **and** the API key. Read the [Security](#security) section before exposing it to the internet. Run it only on computers you own or have permission to control.
 
 ---
 
