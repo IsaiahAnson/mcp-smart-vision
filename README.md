@@ -1,13 +1,34 @@
-<img src="https://raw.githubusercontent.com/IsaiahAnson/mcp-smart-vision/main/assets/banner.svg" width="100%" alt="MCP Smart Vision, an AI agent tool by Isaiah Anson. Gives an AI agent eyes and hands on Windows. 37 working tools, API key on every call, Windows 10/11.">
+<p align="center">
+  <img src="assets/banner.svg" width="100%" alt="MCP Smart Vision, an AI agent tool by Isaiah Anson. Gives an AI agent eyes and hands on Windows. 37 working tools, API key on every call, Windows 10/11." />
+</p>
 
-**An HTTP/REST control server that gives an AI agent eyes and hands on a Windows desktop.**
+<h1 align="center">MCP Smart Vision</h1>
 
-This server exposes your machine's filesystem, data tools, system commands, and — most importantly — **full GUI automation** over a simple authenticated REST API. It started as a way to let an autonomous agent (e.g. an [OpenClaw](https://github.com/openclaw/openclaw) / LLM-driven assistant) actually *operate* a Windows PC: take screenshots, move the mouse, type, manage windows, and click UI elements by name.
+<p align="center">
+  <strong>An HTTP/REST control server that gives an AI agent eyes and hands on a Windows desktop.</strong>
+</p>
+
+<p align="center">
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0f766e?style=flat-square" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-1e3a5f?style=flat-square" />
+  <img alt="Tools" src="https://img.shields.io/badge/Tools-37%20Working-10b981?style=flat-square" />
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/License-All%20Rights%20Reserved-d97706?style=flat-square" /></a>
+  <br />
+  <img alt="Python" src="https://img.shields.io/badge/python-%233670A0.svg?style=flat-square&logo=python&logoColor=ffdd54" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/fastapi-%23009688.svg?style=flat-square&logo=fastapi&logoColor=white" />
+  <img alt="Pydantic" src="https://img.shields.io/badge/pydantic-%23E92063.svg?style=flat-square&logo=pydantic&logoColor=white" />
+  <img alt="Pandas" src="https://img.shields.io/badge/pandas-%23150458.svg?style=flat-square&logo=pandas&logoColor=white" />
+  <img alt="Pytest" src="https://img.shields.io/badge/pytest-%23ffffff.svg?style=flat-square&logo=pytest&logoColor=2f9fe3" />
+</p>
+
+---
+
+**MCP Smart Vision** exposes your machine's filesystem, data tools, system commands, and — most importantly — **full GUI automation** over a simple authenticated REST API. It started as a way to let an autonomous agent (e.g. an [OpenClaw](https://github.com/openclaw/openclaw) / LLM-driven assistant) actually *operate* a Windows PC: take screenshots, move the mouse, type, manage windows, and click UI elements by name.
 
 It supports two styles of automation:
 
-- **Pixel-based** (`pyautogui`) — move/click at coordinates, type text, press hotkeys, capture the screen.
-- **Element-based "Smart Vision"** (`pywinauto` + Windows UI Automation) — *inspect* an app's real UI tree and click a button or fill a field **by its name**, no coordinates required. This is faster and survives windows being moved or resized. See [`architecture.md`](architecture.md). **Not working yet:** these four tools are listed by the API but are not connected to it, so calling one returns a 500 error.
+- **Pixel-based (`pyautogui`):** Move/click at coordinates, type text, press hotkeys, capture the screen.
+- **Element-based "Smart Vision" (`pywinauto` + Windows UI Automation):** *Inspect* an app's real UI tree and click a button or fill a field **by its name**, no coordinates required. This is faster and survives windows being moved or resized. See [`architecture.md`](architecture.md). **Not working yet:** these four tools are listed by the API but are not connected to it, so calling one returns a 500 error.
 
 > ⚠️ **This is a remote-control tool.** When run with `--tunnel` it exposes control of your desktop to anyone who has the public URL **and** the API key. Read the [Security](#security) section before exposing it to the internet. Run it only on computers you own or have permission to control.
 
@@ -31,9 +52,9 @@ It supports two styles of automation:
 
 ## Requirements
 
-- **Windows 10/11** (the GUI + UI Automation tools are Windows-specific)
-- **Python 3.10+**
-- A free **[ngrok](https://dashboard.ngrok.com/get-started/your-authtoken)** account — only if you want remote access via `--tunnel`
+- **Windows 10/11:** The GUI + UI Automation tools are Windows-specific.
+- **Python 3.10+:** Required runtime for the server and tools.
+- **Free [ngrok](https://dashboard.ngrok.com/get-started/your-authtoken) account:** Only if you want remote access via `--tunnel`.
 
 ---
 
@@ -82,23 +103,19 @@ copy config.example.json config.json
 
 If you don't create one, `start_server.py` will generate a `config.json` with a random `api_key` on first run.
 
-Security behavior:
+### Security Behavior
 
-- The server **refuses every authenticated request** (HTTP 503) until `api_key` is set to a real
-  secret of at least 24 characters. The placeholder value above is rejected, so a missing or
-  unedited config can never leave the machine controllable.
-- API keys are compared in constant time.
-- `allowed_ips`: when non-empty, only these client IPs (plus localhost) may connect. Over the
-  ngrok tunnel the original client IP from `X-Forwarded-For` is used.
-- `rate_limit.requests_per_minute`: per-client-IP limit (HTTP 429 when exceeded). Set to 0 to disable.
-- The server binds to `host` (default `127.0.0.1`). Tunnel mode also binds to loopback, since ngrok
-  forwards to localhost.
+- **Fail-Closed Key Check:** The server **refuses every authenticated request** (HTTP 503) until `api_key` is set to a real secret of at least 24 characters. The placeholder value above is rejected, so a missing or unedited config can never leave the machine controllable.
+- **Constant-Time Comparison:** API keys are compared in constant time.
+- **`allowed_ips`:** When non-empty, only these client IPs (plus localhost) may connect. Over the ngrok tunnel the original client IP from `X-Forwarded-For` is used.
+- **`rate_limit.requests_per_minute`:** Per-client-IP limit (HTTP 429 when exceeded). Set to `0` to disable.
+- **Loopback Default:** The server binds to `host` (default `127.0.0.1`). Tunnel mode also binds to loopback, since ngrok forwards to localhost.
 
 ---
 
-## Running the server
+## Running the Server
 
-### Local only (safe default)
+### Local Only (Safe Default)
 
 ```bash
 python start_server.py --local
@@ -106,7 +123,7 @@ python start_server.py --local
 
 Server runs at `http://127.0.0.1:8080`. Interactive API docs are available at `http://127.0.0.1:8080/docs`.
 
-### With a public ngrok tunnel (remote access)
+### With a Public ngrok Tunnel (Remote Access)
 
 ```bash
 # First time: save your ngrok token
@@ -120,7 +137,7 @@ On startup it prints the **Public URL** and **API Key** you'll use from the clie
 
 ---
 
-## API usage
+## API Usage
 
 All tool calls are `POST /api/v1/tools/{tool_name}` with a JSON body of `{"parameters": {...}}` and your key in the `X-API-Key` header.
 
@@ -131,7 +148,7 @@ All tool calls are `POST /api/v1/tools/{tool_name}` with a JSON body of `{"param
 | `GET` | `/api/v1/tools` | List every available tool + its schema |
 | `POST` | `/api/v1/tools/{tool_name}` | Execute a tool |
 
-### Example: take a screenshot
+### Example: Take a Screenshot
 
 ```python
 import requests
@@ -143,7 +160,7 @@ r = requests.post(f"{BASE}/tools/take_screenshot", headers=HEADERS, json={"param
 print(r.json())
 ```
 
-### Example: pixel-based — type into the active window
+### Example: Pixel-Based — Type into the Active Window
 
 ```python
 requests.post(f"{BASE}/tools/type_text", headers=HEADERS,
@@ -153,7 +170,7 @@ requests.post(f"{BASE}/tools/hotkey", headers=HEADERS,
               json={"parameters": {"keys": ["ctrl", "s"]}})  # save
 ```
 
-### Example: Smart Vision — click a button *by name* (no coordinates)
+### Example: Smart Vision — Click a Button *by Name* (No Coordinates)
 
 This is how the calls will look. They return a 500 error until the four Smart Vision tools are connected to the API.
 
@@ -182,23 +199,26 @@ Discover every tool and its parameters at runtime with `GET /api/v1/tools`.
 
 This server can read your files and fully control your desktop. Treat it accordingly:
 
-- **API key auth** — every request must send a valid `X-API-Key`. Use a long random string.
-- **Start local.** Only use `--tunnel` when you genuinely need remote access, and shut it down when you're done.
-- **The tunnel is public.** Anyone with the ngrok URL + API key can control your machine. Don't share them, and rotate the key if leaked.
-- **`config.json` is git-ignored** so your key and ngrok token never get committed. Double-check before pushing.
-- **Run with the least privilege** needed; only run as administrator if a specific automation requires it.
+- **API Key Auth:** Every request must send a valid `X-API-Key`. Use a long random string.
+- **Start Local:** Only use `--tunnel` when you genuinely need remote access, and shut it down when you're done.
+- **The Tunnel Is Public:** Anyone with the ngrok URL + API key can control your machine. Don't share them, and rotate the key if leaked.
+- **`config.json` Is Git-Ignored:** Keeps your key and ngrok token from being committed. Double-check before pushing.
+- **Run with Least Privilege:** Only run as administrator if a specific automation requires it.
 
-### Built-in safety
+### Built-in Safety
 
-- **PyAutoGUI failsafe** — slam your mouse into any screen corner to abort all automation instantly.
-- **Action pause** — a short default delay between automated actions to prevent runaway input.
-- **Activity logging** — all tool calls are written to `mcp-remote-control.log` (git-ignored).
+- **PyAutoGUI Failsafe:** Slam your mouse into any screen corner to abort all automation instantly.
+- **Action Pause:** A short default delay between automated actions to prevent runaway input.
+- **Activity Logging:** All tool calls are written to `mcp-remote-control.log` (git-ignored).
 
 ---
 
-## Project structure
+## Project Structure
 
-```
+<details>
+<summary><strong>Repository layout</strong></summary>
+
+```text
 mcp-smart-vision/
 ├── http_server.py        # FastAPI app: auth, tool dispatch, REST endpoints
 ├── start_server.py       # Launcher: --local / --tunnel / --setup-ngrok
@@ -219,14 +239,16 @@ mcp-smart-vision/
     └── uia_automation.py     # Smart Vision / UI Automation tools
 ```
 
+</details>
+
 ---
 
 ## Troubleshooting
 
-- **`pyngrok not installed` / tunnel disabled** → `pip install pyngrok` (it's in `requirements.txt`).
-- **GUI automation does nothing** → ensure target windows are visible (not minimized); some apps block synthetic input; try running elevated.
-- **Smart Vision can't find an element** → run `inspect_window` first to get the exact element names; use regex for `window_title` (e.g. `".*Notepad.*"`).
-- **401 Invalid API key** → the `X-API-Key` header must match `api_key` in `config.json`.
+- **`pyngrok not installed` / tunnel disabled:** `pip install pyngrok` (it's in `requirements.txt`).
+- **GUI automation does nothing:** Ensure target windows are visible (not minimized); some apps block synthetic input; try running elevated.
+- **Smart Vision can't find an element:** Run `inspect_window` first to get the exact element names; use regex for `window_title` (e.g. `".*Notepad.*"`).
+- **401 Invalid API key:** The `X-API-Key` header must match `api_key` in `config.json`.
 
 ---
 
@@ -237,16 +259,21 @@ pip install fastapi httpx pytest
 pytest tests
 ```
 
-The suite covers API-key enforcement, rate limiting and the IP allowlist, using a stub tools module
-so it runs on any OS.
+The suite covers API-key enforcement, rate limiting, and the IP allowlist, using a stub tools module so it runs on any OS.
+
+---
 
 ## License
 
-Copyright (c) 2026 Isaiah Anson. All rights reserved. You may use the released software for
-personal, non-commercial use; copying, modifying or redistributing it requires written
-permission. See [LICENSE](LICENSE).
+Copyright (c) 2026 Isaiah Anson. All rights reserved. See **[LICENSE](LICENSE)**.
 
+- **Permitted:** You may view the source code, and you may download, install, and use the released software for your own personal, non-commercial use.
+- **Not Permitted:** Copying, modifying, merging, publishing, redistributing, re-uploading, sublicensing, or selling this software or any portion of it, in source or compiled form — including as part of another project, mod pack, or service — without prior written permission from the copyright holder.
 
-## Built with
+For permission requests, contact Isaiah Anson through GitHub ([@IsaiahAnson](https://github.com/IsaiahAnson)).
+
+---
+
+## Built With
 
 [FastAPI](https://fastapi.tiangolo.com/) · [PyAutoGUI](https://pyautogui.readthedocs.io/) · [pywinauto](https://pywinauto.readthedocs.io/) · [pyngrok](https://pyngrok.readthedocs.io/) · [pandas](https://pandas.pydata.org/)
